@@ -65,9 +65,9 @@ if [[ -n "$FROM_IMAGE" ]]; then
   RUBY_GEM_DIR=$($CONTAINER_ENGINE run --rm --entrypoint ruby "$FROM_IMAGE" -e 'puts Gem.default_dir' 2>/dev/null | tr -d '\r')
   readonly RUBY_GEM_DIR
   if [[ -n "$RUBY_GEM_DIR" ]] && $CONTAINER_ENGINE cp "$temp_container":"$RUBY_GEM_DIR" "$temp_dir"/ruby_gems 2>/dev/null; then
-    cp -rn "$temp_dir"/ruby_gems/specifications/* "$temp_dir"/bundle/specifications/ 2>/dev/null || true
-    cp -rn "$temp_dir"/ruby_gems/gems/* "$temp_dir"/bundle/gems/ 2>/dev/null || true
-    cp -rn "$temp_dir"/ruby_gems/extensions/* "$temp_dir"/bundle/extensions/ 2>/dev/null || true
+    cp -Rn "$temp_dir"/ruby_gems/specifications/* "$temp_dir"/bundle/specifications/ 2>/dev/null || true
+    cp -Rn "$temp_dir"/ruby_gems/gems/* "$temp_dir"/bundle/gems/ 2>/dev/null || true
+    cp -Rn "$temp_dir"/ruby_gems/extensions/* "$temp_dir"/bundle/extensions/ 2>/dev/null || true
     rm -rf "$temp_dir"/ruby_gems
   fi
   $CONTAINER_ENGINE rm -f "$temp_container" >/dev/null
