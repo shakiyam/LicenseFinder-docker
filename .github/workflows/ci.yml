@@ -35,6 +35,16 @@ jobs:
         run: make format
       - name: Run check_for_file_updates.sh
         run: ./tools/check_for_file_updates.sh
+  license_finder:
+    name: License Finder
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run make license_finder
+        run: make license_finder
   lint:
     name: Lint
     runs-on: ubuntu-latest
@@ -83,7 +93,7 @@ jobs:
     permissions:
       contents: read
       packages: write # Push images to GitHub Container Registry
-    needs: [check_for_updates, format, lint, test, trivy]
+    needs: [check_for_updates, format, license_finder, lint, test, trivy]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment: docker-hub
     runs-on: ubuntu-latest

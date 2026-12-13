@@ -6,7 +6,7 @@ ALL_TARGETS := $(shell grep -E -o ^[0-9A-Za-z_-]+: $(MAKEFILE_LIST) | sed 's/://
 .PHONY: $(ALL_TARGETS)
 .DEFAULT_GOAL := help
 
-all: check_for_updates format lint build trivy test ## Check for updates, format, lint, build, scan image, and test
+all: check_for_updates format lint build trivy license_finder test ## Check for updates, format, lint, build, scan image, check licenses, and test
 
 actionlint: ## Lint GitHub Actions workflow files
 	@echo -e "\033[36m$@\033[0m"
@@ -53,6 +53,10 @@ help: ## Print this help
 	@echo ''
 	@echo 'Targets:'
 	@awk 'BEGIN {FS = ":.*?## "} /^[0-9A-Za-z_-]+:.*?## / {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+
+license_finder: build ## Check licenses of dependencies
+	@echo -e "\033[36m$@\033[0m"
+	@./license_finder --decisions-file=dependency_decisions.yml
 
 lint: actionlint hadolint markdownlint shellcheck zizmor ## Run all linting
 
