@@ -2,7 +2,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     csv (3.3.8)
-    json (3.3.1)
+    json (3.3.2)
     license_finder (7.2.3)
       bundler
       csv (~> 3.2)
@@ -14,7 +14,7 @@ GEM
       xml-simple (~> 1.1.9)
     logger (1.7.0)
     racc (1.8.1)
-    rexml (3.5.0)
+    rexml (3.5.2)
     rubyzip (3.9.0)
     thor (1.5.0)
     tomlrb (2.0.5)
