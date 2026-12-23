@@ -15,7 +15,7 @@ GEM
     logger (1.7.0)
     racc (1.8.1)
     rexml (3.5.0)
-    rubyzip (3.8.0)
+    rubyzip (3.9.0)
     thor (1.5.0)
     tomlrb (2.0.5)
       racc (~> 1.4)
